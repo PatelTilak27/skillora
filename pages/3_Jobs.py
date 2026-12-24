@@ -16,12 +16,17 @@ import streamlit as st
 
 from analyzer import compare_with_pasted_jd, match_jobs
 from services import fetch_adzuna_jobs, load_linkedin_jobs, load_sample_data
-from theme import render_page_header, render_skill_chips, style_plotly
+from theme import get_settings, render_page_header, render_skill_chips, style_plotly
+
+settings = get_settings()
+sw_pct = int(settings["skill_weight_pct"])
+tw_pct = 100 - sw_pct
+skill_weight = sw_pct / 100.0
 
 render_page_header(
     "Step 3 • Explainable Matching",
     "Job Recommendations & JD Compare",
-    "Match Score = 60% Skill Overlap + 40% Text Similarity. Filter jobs, inspect breakdowns, or paste any JD.",
+    f"Match Score = {sw_pct}% Skill Overlap + {tw_pct}% Text Similarity. Filter jobs, inspect breakdowns, or paste any JD.",
 )
 
 profile = st.session_state.get("user_profile")
@@ -39,9 +44,12 @@ tab_jobs, tab_jd = st.tabs(["🔎 Recommended Jobs", "📋 Compare Pasted Job De
 with tab_jobs:
     c_src, c_kw, c_loc = st.columns([1.4, 1.3, 1.1])
     with c_src:
+        src_choices = ["Adzuna API (India)", "LinkedIn Dataset (11,972 real jobs)"]
+        default_src = settings.get("default_job_source", src_choices[0])
         source_choice = st.radio(
             "Job Source",
-            ["Adzuna API (India)", "LinkedIn Dataset (11,972 real jobs)"],
+            src_choices,
+            index=src_choices.index(default_src) if default_src in src_choices else 0,
             horizontal=True,
         )
     with c_kw:
@@ -110,7 +118,7 @@ with tab_jobs:
                         f"(`data/jobs_clean.csv` — {len(all_li):,} total jobs)."
                     )
 
-            ranked, engine = match_jobs(profile, raw_jobs, max_jobs_to_score=60)
+            ranked, engine = match_jobs(profile, raw_jobs, max_jobs_to_score=60, skill_weight=skill_weight)
             st.session_state["matched_jobs"] = ranked
             st.session_state["matched_jobs_msg"] = msg
             st.session_state["matched_jobs_is_sample"] = is_sample
@@ -142,8 +150,8 @@ with tab_jobs:
         ):
             m1, m2, m3, m4 = st.columns(4)
             m1.metric("Final Match", f"{job['match_score']}%")
-            m2.metric("Skill Overlap (60%)", f"{job['skill_overlap_pct']}%", f"{job['skill_points']} pts")
-            m3.metric("Text Similarity (40%)", f"{job['text_similarity_pct']}%", f"{job['text_points']} pts")
+            m2.metric(f"Skill Overlap ({sw_pct}%)", f"{job['skill_overlap_pct']}%", f"{job['skill_points']} pts")
+            m3.metric(f"Text Similarity ({tw_pct}%)", f"{job['text_similarity_pct']}%", f"{job['text_points']} pts")
             m4.metric("Level / Type", job.get("job_level", "N/A"), job.get("job_type", ""))
 
             st.caption(f"Why this score? {job['explanation']}  •  Source: **{job.get('source', 'Dataset')}**")
@@ -180,22 +188,22 @@ with tab_jd:
             st.error("Please paste a longer job description (at least a sentence or two).")
         else:
             with st.spinner("Extracting skills & computing 60/40 match score..."):
-                res = compare_with_pasted_jd(profile, jd_text)
+                res = compare_with_pasted_jd(profile, jd_text, skill_weight=skill_weight)
                 st.session_state["last_jd_result"] = res
 
     res = st.session_state.get("last_jd_result")
     if res:
         k1, k2, k3 = st.columns(3)
         k1.metric("Overall Match Score", f"{res['match_score']}%")
-        k2.metric("Skill Overlap (60% weight)", f"{res['skill_overlap_pct']}%", f"{res['skill_points']} / 60 pts")
-        k3.metric("Text Similarity (40% weight)", f"{res['text_similarity_pct']}%", f"{res['text_points']} / 40 pts")
+        k2.metric(f"Skill Overlap ({sw_pct}% weight)", f"{res['skill_overlap_pct']}%", f"{res['skill_points']} / {sw_pct} pts")
+        k3.metric(f"Text Similarity ({tw_pct}% weight)", f"{res['text_similarity_pct']}%", f"{res['text_points']} / {tw_pct} pts")
 
         st.caption(f"Engine: **{res['similarity_engine']}**  •  {res['explanation']}")
 
         fig = go.Figure(
             go.Bar(
                 x=[res["skill_points"], res["text_points"]],
-                y=["Skill Overlap (max 60)", "Text Similarity (max 40)"],
+                y=[f"Skill Overlap (max {sw_pct})", f"Text Similarity (max {tw_pct})"],
                 orientation="h",
                 marker_color=["#2563eb", "#0ea5e9"],
                 text=[f"{res['skill_points']} pts", f"{res['text_points']} pts"],
@@ -203,7 +211,7 @@ with tab_jd:
             )
         )
         style_plotly(fig, height=250)
-        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, 68]))
+        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, max(sw_pct, tw_pct) + 12]))
         st.plotly_chart(fig, use_container_width=True)
 
         sc1, sc2 = st.columns(2)

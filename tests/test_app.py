@@ -263,6 +263,7 @@ def test_match_score_formula_exact_60_40():
     assert calculate_match_score(100, 100) == 100.0
     assert calculate_match_score(50, 100) == 70.0   # 0.6*50 + 0.4*100 = 30 + 40
     assert calculate_match_score(80, 25) == 58.0    # 0.6*80 + 0.4*25  = 48 + 10
+    assert calculate_match_score(50, 100, skill_weight=0.5) == 75.0  # custom weight from Settings
 
     comp = compare_job_skills(["Python", "Communication"], ["Python", "Communication Skills", "SQL", "Docker"])
     assert len(comp["matched_skills"]) == 2

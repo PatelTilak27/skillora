@@ -502,9 +502,12 @@ def compare_job_skills(user_skills: List[str], job_skills: List[str]) -> Dict[st
 def calculate_match_score(
     skill_overlap_pct: float,
     text_similarity_pct: float,
+    skill_weight: float = MATCH_SKILL_WEIGHT,
 ) -> float:
-    """Exact Skillora formula: 60% skill overlap + 40% text similarity."""
-    score = (MATCH_SKILL_WEIGHT * skill_overlap_pct) + (MATCH_TEXT_WEIGHT * text_similarity_pct)
+    """Skillora match formula (default: 60% skill overlap + 40% text similarity)."""
+    sw = max(0.0, min(1.0, float(skill_weight)))
+    tw = 1.0 - sw
+    score = (sw * skill_overlap_pct) + (tw * text_similarity_pct)
     return round(max(0.0, min(100.0, score)), 1)
 
 
@@ -512,16 +515,20 @@ def match_jobs(
     profile: Dict[str, Any],
     jobs: List[Dict[str, Any]],
     max_jobs_to_score: int = 120,
+    skill_weight: float = MATCH_SKILL_WEIGHT,
 ) -> Tuple[List[Dict[str, Any]], str]:
     """
     Score & rank a list of jobs against `profile` using:
-        Match Score = 60% Skill Overlap + 40% Text Similarity
-
-    Returns:
-        (ranked_job_results, similarity_engine_label)
+        Match Score = skill_weight * Skill Overlap + (1 - skill_weight) * Text Similarity
+    (Defaults to 60% Skill Overlap + 40% Text Similarity.)
     """
     if not jobs:
         return [], "None"
+
+    sw = max(0.0, min(1.0, float(skill_weight)))
+    tw = 1.0 - sw
+    sw_pct = round(sw * 100)
+    tw_pct = 100 - sw_pct
 
     subset = jobs[:max_jobs_to_score]
     user_skills = profile.get("skills", []) or []
@@ -545,14 +552,14 @@ def match_jobs(
     for job, req_skills, text_sim in zip(subset, prepared_skills, sim_scores):
         sk_comp = compare_job_skills(user_skills, req_skills)
         skill_pct = sk_comp["skill_overlap_pct"]
-        final_score = calculate_match_score(skill_pct, text_sim)
+        final_score = calculate_match_score(skill_pct, text_sim, skill_weight=sw)
 
         matched_n = len(sk_comp["matched_skills"])
         total_n = matched_n + len(sk_comp["missing_skills"])
         explanation = (
-            f"Skill overlap is {skill_pct}% ({matched_n}/{total_n} skills matched, weighted 60% = "
-            f"{round(MATCH_SKILL_WEIGHT * skill_pct, 1)} pts). "
-            f"Text similarity is {text_sim}% (weighted 40% = {round(MATCH_TEXT_WEIGHT * text_sim, 1)} pts)."
+            f"Skill overlap is {skill_pct}% ({matched_n}/{total_n} skills matched, weighted {sw_pct}% = "
+            f"{round(sw * skill_pct, 1)} pts). "
+            f"Text similarity is {text_sim}% (weighted {tw_pct}% = {round(tw * text_sim, 1)} pts)."
         )
 
         item = dict(job)
@@ -563,8 +570,8 @@ def match_jobs(
                 "missing_skills": sk_comp["missing_skills"],
                 "skill_overlap_pct": skill_pct,
                 "text_similarity_pct": text_sim,
-                "skill_points": round(MATCH_SKILL_WEIGHT * skill_pct, 1),
-                "text_points": round(MATCH_TEXT_WEIGHT * text_sim, 1),
+                "skill_points": round(sw * skill_pct, 1),
+                "text_points": round(tw * text_sim, 1),
                 "match_score": final_score,
                 "explanation": explanation,
                 "similarity_engine": engine_label,
@@ -576,7 +583,11 @@ def match_jobs(
     return results, engine_label
 
 
-def compare_with_pasted_jd(profile: Dict[str, Any], jd_text: str) -> Dict[str, Any]:
+def compare_with_pasted_jd(
+    profile: Dict[str, Any],
+    jd_text: str,
+    skill_weight: float = MATCH_SKILL_WEIGHT,
+) -> Dict[str, Any]:
     """Compare the user's common profile against ANY pasted job description."""
     clean_jd = (jd_text or "").strip()
     extracted_skills = extract_skills(clean_jd)
@@ -587,7 +598,7 @@ def compare_with_pasted_jd(profile: Dict[str, Any], jd_text: str) -> Dict[str, A
         "description": clean_jd,
         "skills": extracted_skills,
     }
-    ranked, engine = match_jobs(profile, [pseudo_job], max_jobs_to_score=1)
+    ranked, engine = match_jobs(profile, [pseudo_job], max_jobs_to_score=1, skill_weight=skill_weight)
     result = ranked[0]
     result["similarity_engine"] = engine
     return result

@@ -28,7 +28,9 @@ from services import (
     generate_career_advice,
     load_sample_data,
 )
-from theme import render_page_header, style_plotly
+from theme import get_settings, render_page_header, style_plotly
+
+settings = get_settings()
 
 render_page_header(
     "Step 4 • Growth Plan",
@@ -191,7 +193,13 @@ with tab_road:
     st.subheader("📅 Personalized Week-by-Week Learning Roadmap")
     r1, r2 = st.columns([1.2, 1])
     with r1:
-        hours_per_week = st.slider("Available Study Hours per Week", min_value=2, max_value=30, value=8, step=1)
+        hours_per_week = st.slider(
+            "Available Study Hours per Week",
+            min_value=2,
+            max_value=30,
+            value=int(settings.get("default_study_hours", 8)),
+            step=1,
+        )
     with r2:
         max_gap_skills = st.slider("Number of Priority Skills to Plan", min_value=1, max_value=max(1, min(10, len(gap_items) or 1)), value=min(5, len(gap_items) or 1))
 

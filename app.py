@@ -156,6 +156,7 @@ page_dashboard = st.Page("pages/2_Dashboard.py", title="Dashboard", icon="📈")
 page_jobs = st.Page("pages/3_Jobs.py", title="Job Matches & JD", icon="💼")
 page_gaps = st.Page("pages/4_Gaps_and_Roadmap.py", title="Gaps & Roadmap", icon="🧭")
 page_downloads = st.Page("pages/5_Downloads_Privacy.py", title="Downloads & Privacy", icon="📥")
+page_settings = st.Page("pages/6_Settings.py", title="Settings", icon="⚙️")
 
 st.sidebar.markdown(
     """
@@ -183,6 +184,7 @@ pg = st.navigation(
         "Main": [page_home],
         "Data Science": [page_eda],
         "Skillora App": [page_profile, page_dashboard, page_jobs, page_gaps, page_downloads],
+        "Preferences": [page_settings],
     }
 )
 pg.run()
