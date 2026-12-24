@@ -20,7 +20,10 @@ from analyzer import (
     compute_category_radar,
 )
 from parser import load_skills_catalog
-from theme import render_page_header, render_skill_chips, style_plotly
+from theme import get_accent_colors, get_tokens, render_page_header, render_skill_chips, style_plotly
+
+tokens = get_tokens()
+accent = get_accent_colors()
 
 render_page_header(
     "Step 2 • Rule-Based Analytics",
@@ -88,21 +91,24 @@ with g_col:
         go.Indicator(
             mode="gauge+number",
             value=score_val,
-            title={"text": f"Resume Score ({score_result['grade']})"},
-            number={"suffix": " / 100"},
+            title={"text": f"Resume Score ({score_result['grade']})", "font": {"color": tokens["text_strong"], "size": 15}},
+            number={"suffix": " / 100", "font": {"color": tokens["text_strong"], "size": 34}},
             gauge={
-                "axis": {"range": [0, 100]},
+                "axis": {"range": [0, 100], "tickfont": {"color": tokens["muted"]}},
                 "bar": {"color": bar_color},
+                "bgcolor": tokens["surface"],
+                "bordercolor": tokens["border"],
                 "steps": [
-                    {"range": [0, 50], "color": "#fee2e2"},
-                    {"range": [50, 70], "color": "#fef3c7"},
-                    {"range": [70, 85], "color": "#d1fae5"},
-                    {"range": [85, 100], "color": "#a7f3d0"},
+                    {"range": [0, 50], "color": tokens["gauge_s1"]},
+                    {"range": [50, 70], "color": tokens["gauge_s2"]},
+                    {"range": [70, 85], "color": tokens["gauge_s3"]},
+                    {"range": [85, 100], "color": tokens["gauge_s4"]},
                 ],
             },
         )
     )
-    fig_gauge.update_layout(height=310, margin=dict(l=20, r=20, t=55, b=15))
+    style_plotly(fig_gauge, height=310)
+    fig_gauge.update_layout(margin=dict(l=20, r=20, t=55, b=15))
     st.plotly_chart(fig_gauge, use_container_width=True)
 
 with b_col:
@@ -152,16 +158,16 @@ with r_col:
             theta=cats_closed,
             fill="toself",
             name="Your Profile",
-            line=dict(color="#2563eb", width=2.5),
-            fillcolor="rgba(37, 99, 235, 0.30)",
+            line=dict(color=accent["primary"], width=2.5),
+            fillcolor=tokens["soft"],
         )
     )
-    style_plotly(fig_radar, height=400)
     fig_radar.update_layout(
         title="Skill Category Radar Chart (% Coverage)",
         polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
         showlegend=True,
     )
+    style_plotly(fig_radar, height=400)
     st.plotly_chart(fig_radar, use_container_width=True)
 
 with m_col:
@@ -185,9 +191,9 @@ with m_col:
             "Bonus Skills": "#3b82f6",
         },
     )
-    fig_match.update_traces(textposition="outside")
-    style_plotly(fig_match, height=400)
+    fig_match.update_traces(textposition="outside", textfont=dict(color=tokens["text"]))
     fig_match.update_layout(showlegend=False)
+    style_plotly(fig_match, height=400)
     st.plotly_chart(fig_match, use_container_width=True)
 
 # Clean skill badge lists below the charts
@@ -233,7 +239,7 @@ if dated_entries:
         title="Work Experience & Internship Timeline",
     )
     fig_tl.update_yaxes(autorange="reversed")
-    fig_tl.update_layout(height=max(260, 80 * len(dated_entries) + 120))
+    style_plotly(fig_tl, height=max(260, 80 * len(dated_entries) + 120))
     st.plotly_chart(fig_tl, use_container_width=True)
 elif timeline:
     st.info("Your experience entries are listed below (add start/end dates in Profile Input to render the timeline bar chart).")

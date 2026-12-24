@@ -16,9 +16,10 @@ import streamlit as st
 
 from analyzer import compare_with_pasted_jd, match_jobs
 from services import fetch_adzuna_jobs, load_linkedin_jobs, load_sample_data
-from theme import get_settings, render_page_header, render_skill_chips, style_plotly
+from theme import get_accent_colors, get_settings, render_page_header, render_skill_chips, style_plotly
 
 settings = get_settings()
+accent = get_accent_colors()
 sw_pct = int(settings["skill_weight_pct"])
 tw_pct = 100 - sw_pct
 skill_weight = sw_pct / 100.0
@@ -123,11 +124,19 @@ with tab_jobs:
             st.session_state["matched_jobs_msg"] = msg
             st.session_state["matched_jobs_is_sample"] = is_sample
             st.session_state["similarity_engine"] = engine
+            st.session_state["matched_jobs_weight"] = sw_pct
 
     ranked = st.session_state.get("matched_jobs", [])
     msg = st.session_state.get("matched_jobs_msg", "")
     is_sample = st.session_state.get("matched_jobs_is_sample", False)
     engine = st.session_state.get("similarity_engine", "")
+    prev_weight = st.session_state.get("matched_jobs_weight")
+
+    if ranked and prev_weight is not None and prev_weight != sw_pct:
+        st.info(
+            f"Your match weight changed in Settings (**{prev_weight}% → {sw_pct}%** skill overlap). "
+            "Click **Find & Rank Matching Jobs** again to refresh these scores."
+        )
 
     if msg:
         if is_sample:
@@ -205,13 +214,13 @@ with tab_jd:
                 x=[res["skill_points"], res["text_points"]],
                 y=[f"Skill Overlap (max {sw_pct})", f"Text Similarity (max {tw_pct})"],
                 orientation="h",
-                marker_color=["#2563eb", "#0ea5e9"],
+                marker_color=[accent["primary"], "#0ea5e9"],
                 text=[f"{res['skill_points']} pts", f"{res['text_points']} pts"],
                 textposition="outside",
             )
         )
+        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, max(sw_pct, tw_pct) + 14]))
         style_plotly(fig, height=250)
-        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, max(sw_pct, tw_pct) + 12]))
         st.plotly_chart(fig, use_container_width=True)
 
         sc1, sc2 = st.columns(2)

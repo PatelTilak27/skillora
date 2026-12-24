@@ -28,9 +28,13 @@ from services import (
     generate_career_advice,
     load_sample_data,
 )
-from theme import get_settings, render_page_header, style_plotly
+from theme import get_accent_colors, get_settings, render_page_header, style_plotly
 
 settings = get_settings()
+accent = get_accent_colors()
+sw_pct = int(settings.get("skill_weight_pct", 60))
+tw_pct = 100 - sw_pct
+skill_weight = sw_pct / 100.0
 
 render_page_header(
     "Step 4 • Growth Plan",
@@ -141,7 +145,7 @@ with tab_sim:
 
     sim_jobs = st.session_state.get("matched_jobs") or sample_bundle.get("sample_indian_jobs", [])
     if chosen_skills:
-        sim = simulate_what_if(profile, chosen_skills, target_role, sim_jobs)
+        sim = simulate_what_if(profile, chosen_skills, target_role, sim_jobs, skill_weight=skill_weight)
 
         c1, c2, c3 = st.columns(3)
         c1.metric(
@@ -172,15 +176,15 @@ with tab_sim:
                     name="After Learning Selected Skills",
                     x=[d["job"] for d in deltas],
                     y=[d["after"] for d in deltas],
-                    marker_color="#10b981",
+                    marker_color=accent["primary"],
                 )
             )
-            style_plotly(fig_sim, height=400)
             fig_sim.update_layout(
                 barmode="group",
-                title="Before vs. After Job Match Scores (60/40 Formula)",
+                title=f"Before vs. After Job Match Scores ({sw_pct}/{tw_pct} Formula)",
                 yaxis=dict(title="Match Score (%)", range=[0, 100]),
             )
+            style_plotly(fig_sim, height=400)
             st.plotly_chart(fig_sim, use_container_width=True)
             st.caption(f"Engine: **{sim['similarity_engine']}**")
     else:
@@ -201,7 +205,17 @@ with tab_road:
             step=1,
         )
     with r2:
-        max_gap_skills = st.slider("Number of Priority Skills to Plan", min_value=1, max_value=max(1, min(10, len(gap_items) or 1)), value=min(5, len(gap_items) or 1))
+        max_avail = min(10, len(gap_items))
+        if max_avail > 1:
+            max_gap_skills = st.slider(
+                "Number of Priority Skills to Plan",
+                min_value=1,
+                max_value=max_avail,
+                value=min(5, max_avail),
+            )
+        else:
+            max_gap_skills = max_avail
+            st.metric("Priority Skills to Plan", max_gap_skills)
 
     roadmap = generate_learning_roadmap(gap_items[:max_gap_skills], hours_per_week=hours_per_week)
     st.session_state["roadmap"] = roadmap

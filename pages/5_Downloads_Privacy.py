@@ -156,8 +156,9 @@ if st.button("Delete My Data", disabled=not confirm_delete):
         delete_user_data(user_id)
     for key in [
         "user_profile", "draft_profile", "matched_jobs", "matched_jobs_msg",
-        "matched_jobs_is_sample", "gap_items", "roadmap", "career_advice",
-        "last_jd_result", "last_yt", "report_pdf", "user_id", "username",
+        "matched_jobs_is_sample", "matched_jobs_weight", "last_uploaded_sig",
+        "gap_items", "roadmap", "career_advice", "last_jd_result", "last_yt",
+        "report_pdf", "user_id", "username",
     ]:
         st.session_state.pop(key, None)
     st.success("✅ Your data has been deleted.")

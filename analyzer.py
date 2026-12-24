@@ -698,10 +698,11 @@ def simulate_what_if(
     added_skills: List[str],
     target_role: str,
     sample_jobs: List[Dict[str, Any]],
+    skill_weight: float = MATCH_SKILL_WEIGHT,
 ) -> Dict[str, Any]:
     """
     What-If Simulator: compare BEFORE vs AFTER scores if the student learns `added_skills`.
-    Uses exact same 60/40 formula — 100% deterministic, no LLM.
+    Uses the active Skill/Text match weights — 100% deterministic, no LLM.
     """
     base_skills = list(profile.get("skills", []) or [])
     new_skills = list(dict.fromkeys(base_skills + list(added_skills)))
@@ -714,8 +715,8 @@ def simulate_what_if(
 
     # Compare match scores across up to 8 sample jobs (fast interactive slider!)
     jobs_subset = sample_jobs[:8]
-    before_jobs, engine = match_jobs(profile, jobs_subset, max_jobs_to_score=len(jobs_subset))
-    after_jobs, _ = match_jobs(sim_profile, jobs_subset, max_jobs_to_score=len(jobs_subset))
+    before_jobs, engine = match_jobs(profile, jobs_subset, max_jobs_to_score=len(jobs_subset), skill_weight=skill_weight)
+    after_jobs, _ = match_jobs(sim_profile, jobs_subset, max_jobs_to_score=len(jobs_subset), skill_weight=skill_weight)
 
     after_by_title = {(j["title"], j["company"]): j for j in after_jobs}
     job_deltas = []

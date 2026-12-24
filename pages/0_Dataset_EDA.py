@@ -76,6 +76,7 @@ with st.expander("See full cleaning audit (great for viva explanation)"):
         title="Missing Values Detected Before Cleaning",
         color_discrete_sequence=["#ef4444"],
     )
+    style_plotly(fig_miss, height=320)
     st.plotly_chart(fig_miss, use_container_width=True)
 
 st.divider()
@@ -128,6 +129,7 @@ with col_a:
         color_continuous_scale="Teal",
     )
     fig_cat.update_layout(coloraxis_showscale=False)
+    style_plotly(fig_cat, height=360)
     st.plotly_chart(fig_cat, use_container_width=True)
 
 with col_b:
@@ -144,6 +146,7 @@ with col_b:
         color_continuous_scale="Purp",
     )
     fig_bal.update_layout(coloraxis_showscale=False)
+    style_plotly(fig_bal, height=360)
     st.plotly_chart(fig_bal, use_container_width=True)
 
 col_c, col_d = st.columns(2)
@@ -170,22 +173,26 @@ col_e, col_f = st.columns(2)
 with col_e:
     cntry_df = pd.DataFrame([{"Country": k, "Jobs": v} for k, v in eda["countries"].items()])
     fig_cntry = px.bar(cntry_df, x="Country", y="Jobs", title="Jobs by Country", color_discrete_sequence=["#2563eb"])
+    style_plotly(fig_cntry, height=360)
     st.plotly_chart(fig_cntry, use_container_width=True)
 
 with col_f:
     city_df = pd.DataFrame(eda["top_cities"][:12]).sort_values("count", ascending=True)
     fig_city = px.bar(city_df, x="count", y="city", orientation="h", title="Top 12 Cities", color_discrete_sequence=["#0ea5e9"])
+    style_plotly(fig_city, height=360)
     st.plotly_chart(fig_city, use_container_width=True)
 
 col_g, col_h = st.columns(2)
 with col_g:
     title_df = pd.DataFrame(eda["top_job_titles"][:12]).sort_values("count", ascending=True)
     fig_title = px.bar(title_df, x="count", y="title", orientation="h", title="Top 12 Job Titles", color_discrete_sequence=["#10b981"])
+    style_plotly(fig_title, height=380)
     st.plotly_chart(fig_title, use_container_width=True)
 
 with col_h:
     comp_df = pd.DataFrame(eda["top_companies"][:12]).sort_values("count", ascending=True)
     fig_comp = px.bar(comp_df, x="count", y="company", orientation="h", title="Top 12 Hiring Companies", color_discrete_sequence=["#f59e0b"])
+    style_plotly(fig_comp, height=380)
     st.plotly_chart(fig_comp, use_container_width=True)
 
 st.divider()
@@ -199,11 +206,13 @@ col_i, col_j = st.columns(2)
 with col_i:
     sc_df = pd.DataFrame([{"Skills per Job": k, "Jobs": v} for k, v in eda["skill_count_distribution"].items()])
     fig_sc = px.bar(sc_df, x="Skills per Job", y="Jobs", title="Number of Skills Required per Job", color_discrete_sequence=["#6366f1"])
+    style_plotly(fig_sc, height=340)
     st.plotly_chart(fig_sc, use_container_width=True)
 
 with col_j:
     wc_df = pd.DataFrame([{"Word Count Range": k, "Jobs": v} for k, v in eda["word_count_distribution"].items()])
     fig_wc = px.bar(wc_df, x="Word Count Range", y="Jobs", title="Job Description Length (Words)", color_discrete_sequence=["#ec4899"])
+    style_plotly(fig_wc, height=340)
     st.plotly_chart(fig_wc, use_container_width=True)
 
 st.divider()

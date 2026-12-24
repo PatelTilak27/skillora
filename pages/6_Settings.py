@@ -11,6 +11,7 @@ from theme import (
     DEFAULT_SETTINGS,
     DENSITY_PRESETS,
     get_settings,
+    get_tokens,
     render_page_header,
     render_skill_chips,
 )
@@ -41,12 +42,13 @@ with col_left:
         options=list(ACCENT_PRESETS.keys()),
         index=list(ACCENT_PRESETS.keys()).index(current["accent"]),
     )
-    # Visual color swatch strip
+    # Visual color swatch strip (contrast-safe in BOTH Light & Dark mode!)
+    tokens = get_tokens()
     swatch_html = "".join(
         f"<span style='display:inline-flex;align-items:center;gap:6px;margin-right:12px;"
-        f"font-size:0.82rem;font-weight:{'700' if name == accent else '500'};'>"
+        f"color:{tokens['text']};font-size:0.84rem;font-weight:{'700' if name == accent else '500'};'>"
         f"<span style='width:14px;height:14px;border-radius:999px;background:{vals['primary']};"
-        f"display:inline-block;border:2px solid {'#0F172A' if name == accent else 'transparent'};'></span>"
+        f"display:inline-block;border:2px solid {tokens['text'] if name == accent else 'transparent'};'></span>"
         f"{name}</span>"
         for name, vals in ACCENT_PRESETS.items()
     )
