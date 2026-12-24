@@ -1,0 +1,27 @@
+# Secrets & API keys (never commit!)
+.env
+
+# Local SQLite database & generated large clean CSV
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/jobs_clean.csv
+
+# Large raw Kaggle CSV datasets (GitHub blocks files > 100 MB)
+linkedin_job_postings.csv
+job_skills.csv
+job_summary.csv
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Temp exports & OS files
+*.tmp
+.DS_Store
+Thumbs.db

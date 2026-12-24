@@ -1,0 +1,30 @@
+# Skillora: Smart Job Recommendation and Skill Gap Analyzer
+# Install with: pip install -r requirements.txt
+
+# --- Web UI & Charts ---
+streamlit>=1.36.0
+plotly>=5.22.0
+kaleido>=1.0.0          # Static chart PNG export (uses Chrome/Chromium if installed)
+matplotlib>=3.8.0       # Fallback chart PNG export when Kaleido/Chrome is unavailable
+
+# --- Resume Parsing & NLP ---
+pdfplumber>=0.11.0      # Read text from PDF resumes
+python-docx>=1.1.0      # Read text & tables from DOCX resumes
+spacy>=3.7.0            # PhraseMatcher skill extraction (uses blank 'en', no big model needed)
+scikit-learn>=1.4.0     # Fast TF-IDF cosine similarity fallback (cloud-friendly, < 1 GB RAM)
+# Optional (recommended locally on 16GB+ RAM / GPU):
+# sentence-transformers>=3.0.0  # all-MiniLM-L6-v2 neural semantic similarity
+
+# --- PDF Export ---
+fpdf2>=2.8.0            # Analysis report PDF & manual-entry resume PDF
+
+# --- External APIs & Config ---
+python-dotenv>=1.0.0    # Load API keys from .env
+requests>=2.32.0        # Adzuna Jobs API HTTP requests
+google-api-python-client>=2.140.0  # YouTube Data API v3
+google-genai>=1.0.0     # Official Gemini API SDK (written advice only)
+
+# --- Data & Testing ---
+pandas>=2.2.0
+numpy>=1.26.0
+pytest>=8.0.0

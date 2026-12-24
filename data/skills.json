@@ -1,0 +1,210 @@
+{
+  "categories": {
+    "Programming Languages": [
+      "Python", "Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go",
+      "Rust", "PHP", "Ruby", "Kotlin", "Swift", "R", "MATLAB", "Scala", "Bash", "SQL"
+    ],
+    "Web & App Development": [
+      "HTML", "CSS", "React", "Next.js", "Angular", "Vue.js", "Node.js",
+      "Express.js", "Django", "Flask", "FastAPI", "Spring Boot", "ASP.NET",
+      "REST API", "GraphQL", "Tailwind CSS", "Bootstrap", "Flutter",
+      "React Native", "Android", "iOS", "Streamlit"
+    ],
+    "Data Science & AI": [
+      "Machine Learning", "Deep Learning", "Natural Language Processing",
+      "Computer Vision", "Data Analysis", "Data Visualization", "Statistics",
+      "Pandas", "NumPy", "Scikit-learn", "TensorFlow", "PyTorch", "Keras",
+      "spaCy", "NLTK", "OpenCV", "Hugging Face", "Generative AI", "LLM",
+      "Prompt Engineering", "Feature Engineering", "Time Series", "A/B Testing",
+      "Power BI", "Tableau", "Excel", "Apache Spark", "Hadoop", "ETL"
+    ],
+    "Databases": [
+      "MySQL", "PostgreSQL", "SQLite", "MongoDB", "Redis", "Oracle",
+      "SQL Server", "Firebase", "Elasticsearch", "Snowflake", "BigQuery"
+    ],
+    "Cloud & DevOps": [
+      "AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Git", "GitHub",
+      "GitLab", "CI/CD", "Jenkins", "GitHub Actions", "Terraform", "Ansible",
+      "Linux", "Nginx", "Microservices", "DevOps", "MLOps", "Monitoring", "Networking"
+    ],
+    "Cybersecurity & Networking": [
+      "Cybersecurity", "Network Security", "Ethical Hacking", "Penetration Testing",
+      "SIEM", "Cryptography", "OWASP", "Firewalls", "TCP/IP", "SOC", "Risk Assessment"
+    ],
+    "Design & Product": [
+      "UI/UX Design", "Figma", "Adobe XD", "Photoshop", "Illustrator",
+      "Wireframing", "Prototyping", "User Research", "Design Systems",
+      "Product Management", "Agile", "Scrum", "Jira", "Confluence"
+    ],
+    "Business, Finance & Marketing": [
+      "Financial Analysis", "Accounting", "Financial Modeling", "Tally",
+      "Digital Marketing", "SEO", "SEM", "Google Analytics", "Content Marketing",
+      "Social Media Marketing", "Email Marketing", "CRM", "Salesforce",
+      "SAP", "Market Research", "Business Analysis", "Supply Chain", "HR Management"
+    ],
+    "Core Engineering": [
+      "AutoCAD", "SolidWorks", "ANSYS", "CATIA", "PLC", "SCADA",
+      "Embedded Systems", "IoT", "Arduino", "Raspberry Pi", "PCB Design",
+      "VLSI", "Verilog", "Signal Processing", "Control Systems", "Robotics"
+    ],
+    "Soft Skills": [
+      "Communication", "Teamwork", "Leadership", "Problem Solving",
+      "Critical Thinking", "Time Management", "Adaptability", "Presentation",
+      "Analytical Thinking", "Attention to Detail", "Project Management",
+      "Negotiation", "Customer Service", "Collaboration"
+    ]
+  },
+  "aliases": {
+    "js": "JavaScript",
+    "ecmascript": "JavaScript",
+    "ts": "TypeScript",
+    "py": "Python",
+    "python3": "Python",
+    "cpp": "C++",
+    "c plus plus": "C++",
+    "c sharp": "C#",
+    "csharp": "C#",
+    "golang": "Go",
+    "reactjs": "React",
+    "react.js": "React",
+    "nextjs": "Next.js",
+    "vuejs": "Vue.js",
+    "nodejs": "Node.js",
+    "node": "Node.js",
+    "express": "Express.js",
+    "expressjs": "Express.js",
+    "rest apis": "REST API",
+    "restful api": "REST API",
+    "restful apis": "REST API",
+    "tailwind": "Tailwind CSS",
+    "html5": "HTML",
+    "css3": "CSS",
+    "ml": "Machine Learning",
+    "dl": "Deep Learning",
+    "nlp": "Natural Language Processing",
+    "cv": "Computer Vision",
+    "genai": "Generative AI",
+    "gen ai": "Generative AI",
+    "llms": "LLM",
+    "large language models": "LLM",
+    "sklearn": "Scikit-learn",
+    "scikit learn": "Scikit-learn",
+    "tf": "TensorFlow",
+    "data analytics": "Data Analysis",
+    "data viz": "Data Visualization",
+    "powerbi": "Power BI",
+    "ms excel": "Excel",
+    "microsoft excel": "Excel",
+    "spark": "Apache Spark",
+    "pyspark": "Apache Spark",
+    "postgres": "PostgreSQL",
+    "psql": "PostgreSQL",
+    "mongo": "MongoDB",
+    "mssql": "SQL Server",
+    "ms sql": "SQL Server",
+    "amazon web services": "AWS",
+    "microsoft azure": "Azure",
+    "gcp": "Google Cloud",
+    "google cloud platform": "Google Cloud",
+    "k8s": "Kubernetes",
+    "ci cd": "CI/CD",
+    "cicd": "CI/CD",
+    "continuous integration": "CI/CD",
+    "github action": "GitHub Actions",
+    "unix": "Linux",
+    "ubuntu": "Linux",
+    "ui/ux": "UI/UX Design",
+    "ux design": "UI/UX Design",
+    "ui design": "UI/UX Design",
+    "user experience": "UI/UX Design",
+    "user interface": "UI/UX Design",
+    "adobe photoshop": "Photoshop",
+    "adobe illustrator": "Illustrator",
+    "search engine optimization": "SEO",
+    "search engine marketing": "SEM",
+    "ga4": "Google Analytics",
+    "powerpoint": "Presentation",
+    "communication skills": "Communication",
+    "verbal communication": "Communication",
+    "written communication": "Communication",
+    "problem-solving": "Problem Solving",
+    "analytical skills": "Analytical Thinking",
+    "team player": "Teamwork",
+    "embedded c": "Embedded Systems",
+    "internet of things": "IoT",
+    "autocad 2d": "AutoCAD",
+    "autocad 3d": "AutoCAD"
+  },
+  "industries": [
+    "Information Technology / Software",
+    "Data Science & AI",
+    "Cybersecurity",
+    "Cloud & DevOps",
+    "Design & Product",
+    "Finance & FinTech",
+    "Marketing & E-Commerce",
+    "Core Engineering & Manufacturing",
+    "Healthcare & BioTech",
+    "Consulting & Operations"
+  ],
+  "role_benchmarks": {
+    "Software Developer": [
+      "Python", "Java", "SQL", "Git", "REST API", "Docker", "Linux",
+      "PostgreSQL", "Problem Solving", "Teamwork", "Communication", "Agile"
+    ],
+    "Full Stack Web Developer": [
+      "HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js",
+      "Express.js", "MongoDB", "PostgreSQL", "REST API", "Git", "Docker"
+    ],
+    "Frontend Developer": [
+      "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js",
+      "Tailwind CSS", "REST API", "Git", "Figma", "Communication"
+    ],
+    "Backend Developer": [
+      "Python", "Java", "Node.js", "FastAPI", "Django", "SQL",
+      "PostgreSQL", "Redis", "REST API", "Docker", "Git", "Linux"
+    ],
+    "Data Analyst": [
+      "Python", "SQL", "Excel", "Power BI", "Tableau", "Pandas",
+      "NumPy", "Statistics", "Data Analysis", "Data Visualization", "Communication"
+    ],
+    "Data Scientist": [
+      "Python", "SQL", "Machine Learning", "Statistics", "Pandas", "NumPy",
+      "Scikit-learn", "Data Visualization", "Deep Learning", "Feature Engineering",
+      "A/B Testing", "Communication"
+    ],
+    "Machine Learning Engineer": [
+      "Python", "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow",
+      "Scikit-learn", "Docker", "MLOps", "SQL", "Git", "AWS", "Natural Language Processing"
+    ],
+    "Cloud / DevOps Engineer": [
+      "Linux", "AWS", "Docker", "Kubernetes", "CI/CD", "Terraform",
+      "Git", "GitHub Actions", "Python", "Bash", "Monitoring", "Networking"
+    ],
+    "Cybersecurity Analyst": [
+      "Cybersecurity", "Network Security", "Linux", "Python", "SIEM",
+      "OWASP", "Firewalls", "TCP/IP", "Risk Assessment", "Ethical Hacking"
+    ],
+    "UI/UX Designer": [
+      "UI/UX Design", "Figma", "Wireframing", "Prototyping", "User Research",
+      "Design Systems", "Photoshop", "HTML", "CSS", "Communication"
+    ],
+    "Business Analyst": [
+      "SQL", "Excel", "Power BI", "Tableau", "Business Analysis",
+      "Data Analysis", "Agile", "Jira", "Communication", "Presentation"
+    ],
+    "Digital Marketing Specialist": [
+      "Digital Marketing", "SEO", "SEM", "Google Analytics",
+      "Content Marketing", "Social Media Marketing", "Email Marketing",
+      "Excel", "Communication", "Analytical Thinking"
+    ],
+    "Financial Analyst": [
+      "Financial Analysis", "Financial Modeling", "Excel", "Accounting",
+      "SQL", "Power BI", "Statistics", "Presentation", "Analytical Thinking"
+    ],
+    "Embedded / IoT Engineer": [
+      "C", "C++", "Embedded Systems", "IoT", "Arduino", "Raspberry Pi",
+      "PCB Design", "Linux", "Python", "Git", "Control Systems"
+    ]
+  }
+}

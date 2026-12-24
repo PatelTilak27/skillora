@@ -1,0 +1,468 @@
+{
+  "generated_at": "2026-12-25 00:42:14",
+  "processing_seconds": 260.4,
+  "pipeline_funnel": {
+    "raw_postings_rows": 1348454,
+    "duplicates_removed": 0,
+    "dropped_missing_title_or_link": 0,
+    "dropped_no_summary_or_skills_flag": 52053,
+    "usable_unique_postings": 1296401,
+    "raw_skills_rows": 1296381,
+    "non_empty_skills_rows": 1294374,
+    "scanned_summary_rows": 1294737,
+    "final_clean_joined_jobs": 11972
+  },
+  "missing_values_before_cleaning": {
+    "job_link": 0,
+    "job_title": 0,
+    "company": 11,
+    "job_location": 19,
+    "job_level": 0,
+    "job_type": 0
+  },
+  "top_skills_global": [
+    {
+      "skill": "Communication",
+      "count": 365936
+    },
+    {
+      "skill": "Customer Service",
+      "count": 276476
+    },
+    {
+      "skill": "Teamwork",
+      "count": 226015
+    },
+    {
+      "skill": "Communication Skills",
+      "count": 195073
+    },
+    {
+      "skill": "Leadership",
+      "count": 183683
+    },
+    {
+      "skill": "Problem Solving",
+      "count": 146023
+    },
+    {
+      "skill": "Time Management",
+      "count": 142012
+    },
+    {
+      "skill": "Attention To Detail",
+      "count": 132671
+    },
+    {
+      "skill": "Problemsolving",
+      "count": 127040
+    },
+    {
+      "skill": "Project Management",
+      "count": 120055
+    },
+    {
+      "skill": "Interpersonal Skills",
+      "count": 99876
+    },
+    {
+      "skill": "Patient Care",
+      "count": 99400
+    },
+    {
+      "skill": "Sales",
+      "count": 92636
+    },
+    {
+      "skill": "Nursing",
+      "count": 87776
+    },
+    {
+      "skill": "Collaboration",
+      "count": 86224
+    },
+    {
+      "skill": "Training",
+      "count": 82677
+    },
+    {
+      "skill": "Data Analysis",
+      "count": 80849
+    },
+    {
+      "skill": "Organizational Skills",
+      "count": 74959
+    },
+    {
+      "skill": "Microsoft Office Suite",
+      "count": 74865
+    },
+    {
+      "skill": "Inventory Management",
+      "count": 71536
+    },
+    {
+      "skill": "High School Diploma",
+      "count": 67250
+    },
+    {
+      "skill": "Scheduling",
+      "count": 63807
+    },
+    {
+      "skill": "Bachelor'S Degree",
+      "count": 63460
+    },
+    {
+      "skill": "Multitasking",
+      "count": 61719
+    },
+    {
+      "skill": "Analytical Skills",
+      "count": 60144
+    },
+    {
+      "skill": "Microsoft Office",
+      "count": 60094
+    },
+    {
+      "skill": "Adaptability",
+      "count": 58650
+    },
+    {
+      "skill": "Flexibility",
+      "count": 56562
+    },
+    {
+      "skill": "Critical Thinking",
+      "count": 52716
+    },
+    {
+      "skill": "Documentation",
+      "count": 51498
+    }
+  ],
+  "top_skills_sample": [
+    {
+      "skill": "Communication",
+      "count": 3370
+    },
+    {
+      "skill": "Customer Service",
+      "count": 2135
+    },
+    {
+      "skill": "Teamwork",
+      "count": 1962
+    },
+    {
+      "skill": "Project Management",
+      "count": 1802
+    },
+    {
+      "skill": "Communication Skills",
+      "count": 1769
+    },
+    {
+      "skill": "Leadership",
+      "count": 1596
+    },
+    {
+      "skill": "Problem Solving",
+      "count": 1282
+    },
+    {
+      "skill": "Sales",
+      "count": 1227
+    },
+    {
+      "skill": "Time Management",
+      "count": 1208
+    },
+    {
+      "skill": "Problemsolving",
+      "count": 1184
+    },
+    {
+      "skill": "Attention To Detail",
+      "count": 1115
+    },
+    {
+      "skill": "Collaboration",
+      "count": 1055
+    },
+    {
+      "skill": "Data Analysis",
+      "count": 1014
+    },
+    {
+      "skill": "Interpersonal Skills",
+      "count": 927
+    },
+    {
+      "skill": "Accounting",
+      "count": 919
+    },
+    {
+      "skill": "Analytical Skills",
+      "count": 826
+    },
+    {
+      "skill": "Bachelor'S Degree",
+      "count": 808
+    },
+    {
+      "skill": "Nursing",
+      "count": 799
+    },
+    {
+      "skill": "Microsoft Office Suite",
+      "count": 791
+    },
+    {
+      "skill": "Python",
+      "count": 753
+    }
+  ],
+  "top_job_titles": [
+    {
+      "title": "LEAD SALES ASSOCIATE-FT",
+      "count": 7315
+    },
+    {
+      "title": "Shift Manager",
+      "count": 5501
+    },
+    {
+      "title": "First Year Tax Professional",
+      "count": 5351
+    },
+    {
+      "title": "Customer Service Representative",
+      "count": 5165
+    },
+    {
+      "title": "Assistant Manager",
+      "count": 5067
+    },
+    {
+      "title": "LEAD SALES ASSOCIATE-PT",
+      "count": 4911
+    },
+    {
+      "title": "Store Manager",
+      "count": 4741
+    },
+    {
+      "title": "CUSTOMER SERVICE REPRESENTATIVE",
+      "count": 4214
+    },
+    {
+      "title": "Registered Nurse",
+      "count": 4142
+    },
+    {
+      "title": "Hourly Supervisor & Training",
+      "count": 2883
+    },
+    {
+      "title": "Host",
+      "count": 2861
+    },
+    {
+      "title": "Travel Allied Health Professional - CT Technologist",
+      "count": 2717
+    },
+    {
+      "title": "Account Executive",
+      "count": 2614
+    },
+    {
+      "title": "Senior Accountant",
+      "count": 2497
+    },
+    {
+      "title": "Restaurant Manager",
+      "count": 2280
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "Health eCareers",
+      "count": 40050
+    },
+    {
+      "company": "Jobs for Humanity",
+      "count": 25629
+    },
+    {
+      "company": "TravelNurseSource",
+      "count": 15997
+    },
+    {
+      "company": "Dollar General",
+      "count": 14775
+    },
+    {
+      "company": "PracticeLink",
+      "count": 9044
+    },
+    {
+      "company": "Energy Jobline",
+      "count": 8988
+    },
+    {
+      "company": "Gotham Enterprises Ltd",
+      "count": 8700
+    },
+    {
+      "company": "Jobot",
+      "count": 8264
+    },
+    {
+      "company": "ClearanceJobs",
+      "count": 8016
+    },
+    {
+      "company": "McDonald's",
+      "count": 7743
+    },
+    {
+      "company": "VolunteerMatch",
+      "count": 6653
+    },
+    {
+      "company": "Walmart",
+      "count": 6455
+    },
+    {
+      "company": "DocCafe",
+      "count": 6026
+    },
+    {
+      "company": "H&R Block",
+      "count": 5668
+    },
+    {
+      "company": "Circle K",
+      "count": 5494
+    }
+  ],
+  "countries": {
+    "United States": 1105428,
+    "United Kingdom": 108524,
+    "Canada": 53907,
+    "Australia": 28542
+  },
+  "top_cities": [
+    {
+      "city": "North Carolina",
+      "count": 9496
+    },
+    {
+      "city": "Baytown",
+      "count": 9467
+    },
+    {
+      "city": "Garland",
+      "count": 9135
+    },
+    {
+      "city": "Greater London",
+      "count": 8698
+    },
+    {
+      "city": "Austin",
+      "count": 8399
+    },
+    {
+      "city": "South Carolina",
+      "count": 8113
+    },
+    {
+      "city": "Sarnia-Clearwater",
+      "count": 7822
+    },
+    {
+      "city": "Indiana",
+      "count": 7436
+    },
+    {
+      "city": "Alabama",
+      "count": 7390
+    },
+    {
+      "city": "Atlanta",
+      "count": 7272
+    },
+    {
+      "city": "Hollywood",
+      "count": 7272
+    },
+    {
+      "city": "Chicago",
+      "count": 7240
+    },
+    {
+      "city": "Norristown",
+      "count": 7126
+    },
+    {
+      "city": "Santa Clara",
+      "count": 7116
+    },
+    {
+      "city": "Glendale",
+      "count": 7105
+    }
+  ],
+  "job_levels": {
+    "Mid senior": 1155296,
+    "Associate": 141105
+  },
+  "job_types": {
+    "Onsite": 1285585,
+    "Hybrid": 6560,
+    "Remote": 4256
+  },
+  "categories_full_dataset": {
+    "Other": 893052,
+    "Healthcare": 192651,
+    "Marketing & Sales": 75068,
+    "Finance & Accounting": 41817,
+    "HR & Operations": 39479,
+    "Software & IT": 24179,
+    "Engineering (Core)": 19657,
+    "Data Science & AI": 7935,
+    "Design & Product": 2563
+  },
+  "categories_clean_sample": {
+    "HR & Operations": 1999,
+    "Finance & Accounting": 1997,
+    "Healthcare": 1996,
+    "Marketing & Sales": 1991,
+    "Software & IT": 1510,
+    "Other": 992,
+    "Engineering (Core)": 856,
+    "Data Science & AI": 455,
+    "Design & Product": 176
+  },
+  "skill_count_distribution": {
+    "1-5": 30028,
+    "6-10": 138034,
+    "11-15": 288338,
+    "16-20": 300232,
+    "21-30": 353720,
+    "31-50": 156840,
+    "51+": 27182
+  },
+  "word_count_distribution": {
+    "0-150": 470,
+    "151-300": 8831,
+    "301-500": 2671
+  },
+  "output_files": {
+    "clean_csv": "data\\jobs_clean.csv",
+    "clean_csv_mb": 29.18
+  }
+}

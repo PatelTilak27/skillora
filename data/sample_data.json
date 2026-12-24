@@ -1,0 +1,326 @@
+{
+  "sample_indian_jobs": [
+    {
+      "title": "Junior Python Developer",
+      "company": "Infosys (Sample Data)",
+      "location": "Bengaluru, Karnataka",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Hybrid",
+      "category": "Software & IT",
+      "skills": ["Python", "SQL", "REST API", "Git", "Django", "PostgreSQL", "Problem Solving", "Communication"],
+      "description": "Develop backend REST APIs and microservices using Python and Django. Write optimized SQL queries in PostgreSQL, collaborate with frontend teams using Git, and participate in Agile sprints.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Data Analyst",
+      "company": "TCS (Sample Data)",
+      "location": "Pune, Maharashtra",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Onsite",
+      "category": "Data Science & AI",
+      "skills": ["Python", "SQL", "Excel", "Power BI", "Pandas", "Statistics", "Data Analysis", "Data Visualization", "Communication"],
+      "description": "Analyze business datasets using SQL, Excel, and Python Pandas. Build interactive Power BI dashboards, track KPIs, and present clear insights to stakeholders.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Full Stack Web Developer (React + Node)",
+      "company": "Razorpay (Sample Data)",
+      "location": "Bengaluru, Karnataka",
+      "country": "India",
+      "job_level": "Mid senior",
+      "job_type": "Hybrid",
+      "category": "Software & IT",
+      "skills": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "Express.js", "MongoDB", "REST API", "Git", "Docker"],
+      "description": "Design and build responsive web applications using React, TypeScript, and Node.js. Integrate REST APIs with MongoDB and ship reliable features via Docker and CI/CD pipelines.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Associate Machine Learning Engineer",
+      "company": "Flipkart (Sample Data)",
+      "location": "Bengaluru, Karnataka",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Onsite",
+      "category": "Data Science & AI",
+      "skills": ["Python", "Machine Learning", "Deep Learning", "Scikit-learn", "PyTorch", "Pandas", "NumPy", "SQL", "Docker", "Git"],
+      "description": "Build recommendation and ranking models using Python, Scikit-learn, and PyTorch. Run feature engineering experiments, evaluate offline metrics, and containerize models with Docker.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Cloud / DevOps Engineer",
+      "company": "Wipro (Sample Data)",
+      "location": "Hyderabad, Telangana",
+      "country": "India",
+      "job_level": "Mid senior",
+      "job_type": "Remote",
+      "category": "Software & IT",
+      "skills": ["Linux", "AWS", "Docker", "Kubernetes", "CI/CD", "Terraform", "Git", "GitHub Actions", "Python", "Bash", "Monitoring"],
+      "description": "Automate cloud deployments on AWS using Terraform, Docker, Kubernetes, and GitHub Actions. Maintain Linux servers, CI/CD pipelines, and observability dashboards.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Business Analyst",
+      "company": "Deloitte India (Sample Data)",
+      "location": "Mumbai, Maharashtra",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Hybrid",
+      "category": "Finance & Accounting",
+      "skills": ["SQL", "Excel", "Power BI", "Tableau", "Business Analysis", "Data Analysis", "Agile", "Jira", "Communication", "Presentation"],
+      "description": "Translate business requirements into user stories in Jira, query data with SQL and Excel, build executive reports in Power BI or Tableau, and present findings to clients.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Cybersecurity Analyst",
+      "company": "HCLTech (Sample Data)",
+      "location": "Noida, Uttar Pradesh",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Onsite",
+      "category": "Software & IT",
+      "skills": ["Cybersecurity", "Network Security", "Linux", "Python", "SIEM", "OWASP", "Firewalls", "TCP/IP", "Risk Assessment"],
+      "description": "Monitor SIEM alerts, investigate network security incidents, assess OWASP vulnerabilities, and maintain firewall rules across enterprise environments.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "UI/UX Designer",
+      "company": "Zomato (Sample Data)",
+      "location": "Gurugram, Haryana",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Hybrid",
+      "category": "Design & Product",
+      "skills": ["UI/UX Design", "Figma", "Wireframing", "Prototyping", "User Research", "Design Systems", "HTML", "CSS", "Communication"],
+      "description": "Create user flows, wireframes, and high-fidelity prototypes in Figma. Conduct usability testing, maintain design systems, and collaborate closely with product and frontend engineers.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Digital Marketing Executive",
+      "company": "Nykaa (Sample Data)",
+      "location": "Mumbai, Maharashtra",
+      "country": "India",
+      "job_level": "Associate",
+      "job_type": "Hybrid",
+      "category": "Marketing & Sales",
+      "skills": ["Digital Marketing", "SEO", "SEM", "Google Analytics", "Content Marketing", "Social Media Marketing", "Email Marketing", "Excel", "Communication"],
+      "description": "Plan and optimize SEO, SEM, and social media campaigns. Measure conversions with Google Analytics, manage email newsletters, and track weekly performance in Excel.",
+      "job_link": "https://www.adzuna.in/"
+    },
+    {
+      "title": "Financial Analyst",
+      "company": "ICICI Bank (Sample Data)",
+      "location": "Mumbai, Maharashtra",
+      "country": "India",
+      "job_level": "Mid senior",
+      "job_type": "Onsite",
+      "category": "Finance & Accounting",
+      "skills": ["Financial Analysis", "Financial Modeling", "Excel", "Accounting", "SQL", "Power BI", "Statistics", "Presentation", "Analytical Thinking"],
+      "description": "Build three-statement financial models in Excel, evaluate quarterly variance reports, support budgeting decisions, and prepare leadership decks with Power BI visuals.",
+      "job_link": "https://www.adzuna.in/"
+    }
+  ],
+  "learning_resources": {
+    "Python": {
+      "hours": 24,
+      "certification": "PCAP — Certified Associate in Python Programming (or Coursera Python for Everybody)",
+      "project": "Build a CLI Expense Tracker & CSV Summary Dashboard using Python",
+      "tutorials": [
+        {"title": "Python Full Course for Beginners (freeCodeCamp)", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=freecodecamp+python+full+course"}
+      ]
+    },
+    "SQL": {
+      "hours": 18,
+      "certification": "HackerRank SQL (Intermediate) / Oracle SQL Explorer",
+      "project": "Design an E-Commerce Database & write 15 analytical SQL queries (joins, CTEs, window functions)",
+      "tutorials": [
+        {"title": "SQL Tutorial — Full Database Course for Beginners", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=freecodecamp+sql+tutorial"}
+      ]
+    },
+    "Docker": {
+      "hours": 14,
+      "certification": "Docker Certified Associate (DCA) Prep / IBM Containers Course",
+      "project": "Containerize a Python/Streamlit or FastAPI app with Dockerfile and docker-compose",
+      "tutorials": [
+        {"title": "Docker Tutorial for Beginners", "channel": "TechWorld with Nana", "url": "https://www.youtube.com/results?search_query=docker+tutorial+for+beginners+techworld+with+nana"}
+      ]
+    },
+    "AWS": {
+      "hours": 22,
+      "certification": "AWS Certified Cloud Practitioner (CLF-C02)",
+      "project": "Deploy a static web app + Python API on AWS S3, Lambda, and API Gateway",
+      "tutorials": [
+        {"title": "AWS Certified Cloud Practitioner Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=aws+cloud+practitioner+freecodecamp"}
+      ]
+    },
+    "Kubernetes": {
+      "hours": 20,
+      "certification": "Certified Kubernetes Application Developer (CKAD)",
+      "project": "Deploy a multi-service app locally using Minikube with Deployments and Services",
+      "tutorials": [
+        {"title": "Kubernetes Course for Beginners", "channel": "TechWorld with Nana", "url": "https://www.youtube.com/results?search_query=kubernetes+tutorial+for+beginners"}
+      ]
+    },
+    "Power BI": {
+      "hours": 16,
+      "certification": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+      "project": "Build an interactive Sales & Profit KPI Dashboard in Power BI with DAX measures",
+      "tutorials": [
+        {"title": "Power BI Full Course for Beginners", "channel": "Alex The Analyst", "url": "https://www.youtube.com/results?search_query=power+bi+full+course+beginners"}
+      ]
+    },
+    "Tableau": {
+      "hours": 14,
+      "certification": "Tableau Desktop Specialist",
+      "project": "Create a Job Market Trends interactive story dashboard on Tableau Public",
+      "tutorials": [
+        {"title": "Tableau Full Course for Beginners", "channel": "Simplilearn / freeCodeCamp", "url": "https://www.youtube.com/results?search_query=tableau+full+course+beginners"}
+      ]
+    },
+    "Machine Learning": {
+      "hours": 30,
+      "certification": "DeepLearning.AI Machine Learning Specialization (Coursera)",
+      "project": "End-to-end Customer Churn or House Price Prediction app with Scikit-learn & Streamlit",
+      "tutorials": [
+        {"title": "Machine Learning Course for Beginners", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=machine+learning+course+freecodecamp"}
+      ]
+    },
+    "Deep Learning": {
+      "hours": 28,
+      "certification": "DeepLearning.AI Deep Learning Specialization",
+      "project": "Build an Image Classifier or Sentiment Analyzer using PyTorch / TensorFlow",
+      "tutorials": [
+        {"title": "PyTorch for Deep Learning Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=pytorch+deep+learning+freecodecamp"}
+      ]
+    },
+    "Natural Language Processing": {
+      "hours": 22,
+      "certification": "Hugging Face NLP Course (Free Certificate)",
+      "project": "Resume Keyword Extractor & Semantic Matcher using spaCy and Sentence Transformers",
+      "tutorials": [
+        {"title": "Natural Language Processing with Python & spaCy", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=nlp+spacy+python+tutorial"}
+      ]
+    },
+    "React": {
+      "hours": 24,
+      "certification": "Meta Front-End Developer Certificate (Coursera)",
+      "project": "Build a Job Tracker Kanban board with React hooks and LocalStorage",
+      "tutorials": [
+        {"title": "React Full Course for Beginners", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=react+course+beginners+freecodecamp"}
+      ]
+    },
+    "Node.js": {
+      "hours": 18,
+      "certification": "OpenJS Node.js Application Developer (JSNAD) Prep",
+      "project": "Build a JWT-authenticated REST API for a Task Manager using Express & Node.js",
+      "tutorials": [
+        {"title": "Node.js and Express Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=nodejs+express+full+course"}
+      ]
+    },
+    "TypeScript": {
+      "hours": 12,
+      "certification": "freeCodeCamp / Microsoft TypeScript Learn Path",
+      "project": "Refactor a JavaScript React app into strict TypeScript with typed API responses",
+      "tutorials": [
+        {"title": "TypeScript Tutorial for Beginners", "channel": "Programming with Mosh", "url": "https://www.youtube.com/results?search_query=typescript+tutorial+for+beginners"}
+      ]
+    },
+    "Git": {
+      "hours": 8,
+      "certification": "GitHub Foundations Certification",
+      "project": "Collaborate on a mini repo using branches, pull requests, and issue tracking",
+      "tutorials": [
+        {"title": "Git and GitHub for Beginners — Crash Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=git+github+crash+course+freecodecamp"}
+      ]
+    },
+    "REST API": {
+      "hours": 12,
+      "certification": "Postman Student Expert Badge",
+      "project": "Build and document a CRUD API using FastAPI or Flask with Swagger docs",
+      "tutorials": [
+        {"title": "REST APIs Explained + FastAPI Tutorial", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=rest+api+fastapi+tutorial"}
+      ]
+    },
+    "PostgreSQL": {
+      "hours": 14,
+      "certification": "EDB PostgreSQL Associate Prep",
+      "project": "Migrate a SQLite project to PostgreSQL with indexes, views, and foreign keys",
+      "tutorials": [
+        {"title": "Learn PostgreSQL Tutorial — Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=postgresql+full+course+freecodecamp"}
+      ]
+    },
+    "Statistics": {
+      "hours": 18,
+      "certification": "Stanford Introduction to Statistics (Coursera)",
+      "project": "Run a hypothesis test & A/B test analysis notebook on a Kaggle marketing dataset",
+      "tutorials": [
+        {"title": "Statistics for Data Science Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=statistics+for+data+science+freecodecamp"}
+      ]
+    },
+    "Excel": {
+      "hours": 12,
+      "certification": "Microsoft Office Specialist: Excel Associate",
+      "project": "Create an automated monthly budget tracker with Pivot Tables, XLOOKUP & charts",
+      "tutorials": [
+        {"title": "Microsoft Excel Tutorial for Beginners", "channel": "Kevin Stratvert", "url": "https://www.youtube.com/results?search_query=excel+full+course+beginners"}
+      ]
+    },
+    "Linux": {
+      "hours": 14,
+      "certification": "Linux Foundation Certified System Administrator (LFCS) Prep",
+      "project": "Write Bash backup & log-monitoring scripts inside Ubuntu WSL or a VM",
+      "tutorials": [
+        {"title": "Linux Command Line Full Course", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=linux+command+line+full+course"}
+      ]
+    },
+    "CI/CD": {
+      "hours": 12,
+      "certification": "GitHub Actions / GitLab CI Fundamentals",
+      "project": "Add an automated pytest & linting workflow using GitHub Actions to your project",
+      "tutorials": [
+        {"title": "GitHub Actions CI/CD Tutorial", "channel": "TechWorld with Nana", "url": "https://www.youtube.com/results?search_query=github+actions+cicd+tutorial"}
+      ]
+    },
+    "Terraform": {
+      "hours": 16,
+      "certification": "HashiCorp Certified: Terraform Associate",
+      "project": "Provision an S3 bucket and EC2 instance using reusable Terraform modules",
+      "tutorials": [
+        {"title": "Terraform Course — Automate AWS", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=terraform+course+freecodecamp"}
+      ]
+    },
+    "Figma": {
+      "hours": 12,
+      "certification": "Google UX Design Professional Certificate (Coursera)",
+      "project": "Design a 5-screen mobile app prototype in Figma with reusable components",
+      "tutorials": [
+        {"title": "Figma UI Design Tutorial for Beginners", "channel": "freeCodeCamp.org", "url": "https://www.youtube.com/results?search_query=figma+ui+design+tutorial"}
+      ]
+    },
+    "SEO": {
+      "hours": 10,
+      "certification": "Google Digital Garage / HubSpot SEO Certification",
+      "project": "Run a full keyword & on-page SEO audit for a sample college website",
+      "tutorials": [
+        {"title": "SEO Full Course for Beginners", "channel": "Ahrefs", "url": "https://www.youtube.com/results?search_query=seo+full+course+ahrefs"}
+      ]
+    },
+    "Financial Modeling": {
+      "hours": 20,
+      "certification": "CFI Financial Modeling & Valuation Analyst (FMVA) Prep",
+      "project": "Build a 3-statement Excel forecast model for a public Indian company",
+      "tutorials": [
+        {"title": "Financial Modeling Tutorial for Beginners", "channel": "Corporate Finance Institute", "url": "https://www.youtube.com/results?search_query=financial+modeling+tutorial+beginners"}
+      ]
+    },
+    "Communication": {
+      "hours": 8,
+      "certification": "Coursera Improving Communication Skills",
+      "project": "Record a 3-minute project demo pitch explaining your architecture & results clearly",
+      "tutorials": [
+        {"title": "How to Communicate Clearly in Tech Interviews", "channel": "Jeff Su", "url": "https://www.youtube.com/results?search_query=communication+skills+job+interview"}
+      ]
+    }
+  }
+}
