@@ -20,9 +20,13 @@ from analyzer import (
     compute_category_radar,
 )
 from parser import load_skills_catalog
+from theme import render_page_header, render_skill_chips, style_plotly
 
-st.title("📊 Skill Analysis & Dashboard")
-st.caption("Transparent, rule-based scoring — **100% our own Python logic, no LLM scoring**.")
+render_page_header(
+    "Step 2 • Rule-Based Analytics",
+    "Skill Analysis & Dashboard",
+    "Transparent 100-point resume scoring, radar coverage, skill gaps, and experience timeline — zero LLM scoring.",
+)
 
 profile = st.session_state.get("user_profile")
 if not profile:
@@ -152,11 +156,11 @@ with r_col:
             fillcolor="rgba(37, 99, 235, 0.30)",
         )
     )
+    style_plotly(fig_radar, height=400)
     fig_radar.update_layout(
         title="Skill Category Radar Chart (% Coverage)",
         polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
         showlegend=True,
-        height=400,
     )
     st.plotly_chart(fig_radar, use_container_width=True)
 
@@ -182,29 +186,21 @@ with m_col:
         },
     )
     fig_match.update_traces(textposition="outside")
-    fig_match.update_layout(showlegend=False, height=400)
+    style_plotly(fig_match, height=400)
+    fig_match.update_layout(showlegend=False)
     st.plotly_chart(fig_match, use_container_width=True)
 
 # Clean skill badge lists below the charts
 sk1, sk2, sk3 = st.columns(3)
 with sk1:
     st.markdown(f"**✅ Matched ({len(role_comp['matched_skills'])})**")
-    if role_comp["matched_skills"]:
-        st.success(", ".join(role_comp["matched_skills"]))
-    else:
-        st.caption("None matched yet.")
+    render_skill_chips(role_comp["matched_skills"], variant="matched")
 with sk2:
     st.markdown(f"**⚠️ Missing ({len(role_comp['missing_skills'])})**")
-    if role_comp["missing_skills"]:
-        st.error(", ".join(role_comp["missing_skills"]))
-    else:
-        st.success("You cover all benchmark skills for this role!")
+    render_skill_chips(role_comp["missing_skills"], variant="missing")
 with sk3:
     st.markdown(f"**⭐ Bonus Skills ({len(role_comp['bonus_skills'])})**")
-    if role_comp["bonus_skills"]:
-        st.info(", ".join(role_comp["bonus_skills"][:15]))
-    else:
-        st.caption("No extra skills beyond benchmark.")
+    render_skill_chips(role_comp["bonus_skills"], variant="bonus", max_items=15)
 
 st.divider()
 

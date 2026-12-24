@@ -12,14 +12,16 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from theme import CHART_COLORS, render_page_header, style_plotly
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 EDA_FILE = BASE_DIR / "data" / "eda_stats.json"
 CLEAN_CSV = BASE_DIR / "data" / "jobs_clean.csv"
 
-st.title("📊 Dataset Preprocessing & EDA")
-st.caption(
-    "Data Science Step 1 & 2 — Cleaning, joining, and exploring the real LinkedIn Job Postings "
-    "dataset (`linkedin_job_postings.csv` + `job_skills.csv` + `job_summary.csv`)."
+render_page_header(
+    "Data Science • Steps 1 & 2",
+    "Dataset Preprocessing & EDA",
+    "Cleaning, joining, and exploring 1.34M+ real LinkedIn job postings (postings + skills + summaries).",
 )
 
 if not EDA_FILE.exists():
@@ -100,7 +102,8 @@ fig_skills = px.bar(
     color="count",
     color_continuous_scale="Blues",
 )
-fig_skills.update_layout(height=540, coloraxis_showscale=False)
+fig_skills.update_layout(coloraxis_showscale=False)
+style_plotly(fig_skills, height=540)
 st.plotly_chart(fig_skills, use_container_width=True)
 
 st.divider()
@@ -146,12 +149,14 @@ with col_b:
 col_c, col_d = st.columns(2)
 with col_c:
     lvl_df = pd.DataFrame([{"Level": k, "Jobs": v} for k, v in eda["job_levels"].items()])
-    fig_lvl = px.pie(lvl_df, names="Level", values="Jobs", title="Experience Level Split", hole=0.45)
+    fig_lvl = px.pie(lvl_df, names="Level", values="Jobs", title="Experience Level Split", hole=0.5, color_discrete_sequence=CHART_COLORS)
+    style_plotly(fig_lvl, height=340)
     st.plotly_chart(fig_lvl, use_container_width=True)
 
 with col_d:
     type_df = pd.DataFrame([{"Work Mode": k, "Jobs": v} for k, v in eda["job_types"].items()])
-    fig_type = px.pie(type_df, names="Work Mode", values="Jobs", title="Work Type Split (Onsite / Remote / Hybrid)", hole=0.45)
+    fig_type = px.pie(type_df, names="Work Mode", values="Jobs", title="Work Type Split (Onsite / Remote / Hybrid)", hole=0.5, color_discrete_sequence=["#2563EB", "#10B981", "#F59E0B"])
+    style_plotly(fig_type, height=340)
     st.plotly_chart(fig_type, use_container_width=True)
 
 st.divider()

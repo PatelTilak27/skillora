@@ -8,6 +8,7 @@ branding, session state, and optional SQLite authentication.
 import streamlit as st
 
 from services import init_db, load_user_profile, login_user, signup_user
+from theme import apply_theme, render_skill_chips
 
 st.set_page_config(
     page_title="Skillora — Smart Job Match & Skill Gap Analyzer",
@@ -17,43 +18,16 @@ st.set_page_config(
 )
 
 init_db()
-
-# Subtle, clean custom styling
-st.markdown(
-    """
-    <style>
-        .hero-box {
-            padding: 1.4rem 1.8rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
-            color: white;
-            margin-bottom: 1.2rem;
-        }
-        .hero-box h1 { margin: 0; font-size: 2rem; color: white; }
-        .hero-box p { margin: 0.35rem 0 0 0; font-size: 1.05rem; opacity: 0.92; }
-        .status-chip {
-            display: inline-block;
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            background: #e0f2fe;
-            color: #0369a1;
-            margin-right: 0.4rem;
-            margin-bottom: 0.4rem;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+apply_theme()
 
 
 def home_page() -> None:
     """Landing screen with Overview, Login / Signup (salted PBKDF2 hashes), and Profile Status."""
     st.markdown(
         """
-        <div class="hero-box">
-            <h1>🎯 Skillora</h1>
+        <div class="sk-hero">
+            <div class="eyebrow">Final Semester Major Project • Data Science</div>
+            <h1>Skillora</h1>
             <p><strong>Smart Job Recommendation &amp; Skill Gap Analyzer</strong> — Smart job matches, clear skill paths.</p>
         </div>
         """,
@@ -62,25 +36,40 @@ def home_page() -> None:
 
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.info(
-            "**1. Data Science & Input**\n\n"
-            "Explores **1.34M+** LinkedIn job postings (`Dataset & EDA`) and accepts "
-            "PDF/DOCX resumes or manual form entry in one common profile."
+        st.markdown(
+            """
+            <div class="sk-card">
+                <div class="sk-card-icon">📊</div>
+                <h3>1. Data Science &amp; Input</h3>
+                <p>Explores <strong>1.34M+</strong> LinkedIn job postings with full EDA, and accepts PDF/DOCX resumes or manual form entry in one common profile.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
     with col2:
-        st.info(
-            "**2. Transparent Scoring**\n\n"
-            "Rule-based Resume Score (**100 pts**) and explainable Match Score "
-            "(**60% skill overlap + 40% text similarity**) — zero LLM scoring."
+        st.markdown(
+            """
+            <div class="sk-card">
+                <div class="sk-card-icon">🎯</div>
+                <h3>2. Transparent Scoring</h3>
+                <p>Rule-based Resume Score (<strong>100 pts</strong>) and explainable Match Score (<strong>60% skill overlap + 40% text similarity</strong>) — zero LLM scoring.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
     with col3:
-        st.info(
-            "**3. Gaps, Roadmap & PDFs**\n\n"
-            "Priority skill gaps, tutorials, certs, projects, What-If simulator, "
-            "week-by-week roadmap, and downloadable PDFs."
+        st.markdown(
+            """
+            <div class="sk-card">
+                <div class="sk-card-icon">🧭</div>
+                <h3>3. Gaps, Roadmap &amp; PDFs</h3>
+                <p>Priority skill gaps, tutorials, certifications, projects, What-If simulator, weekly learning roadmap, and downloadable PDFs.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-    st.divider()
+    st.write("")
 
     # Account Login / Signup (SQLite + salted PBKDF2-SHA256)
     if st.session_state.get("user_id"):
@@ -134,11 +123,11 @@ def home_page() -> None:
             f"(Source: **{source_label}**, **{len(profile.get('skills', []))}** skills)."
         )
         if profile.get("skills"):
-            chips = "".join(f"<span class='status-chip'>{s}</span>" for s in profile["skills"][:18])
-            st.markdown(chips, unsafe_allow_html=True)
+            render_skill_chips(profile["skills"], variant="neutral", max_items=18)
     else:
         st.warning("No profile saved yet. Start with **Profile Input** to upload your resume or fill in the form.")
 
+    st.write("")
     b1, b2, b3 = st.columns(3)
     with b1:
         if st.button("Explore Dataset & EDA →", use_container_width=True):
@@ -150,11 +139,10 @@ def home_page() -> None:
         if st.button("Open Dashboard →", use_container_width=True):
             st.switch_page("pages/2_Dashboard.py")
 
-    st.divider()
-    st.caption(
-        "Build Status — ✅ Data Preprocessing & EDA | ✅ Phase 1: Input & Parsing | "
-        "✅ Phase 2: Dashboard | ✅ Phase 3: Job Matching | ✅ Phase 4: Gaps, Simulator & Roadmap | "
-        "✅ Phase 5: Login, Privacy & PDF Downloads"
+    st.markdown(
+        "<div class='sk-footer'>Skillora • Data Preprocessing &amp; EDA • Rule-Based Scoring • "
+        "60/40 Explainable Matching • Privacy-First Design</div>",
+        unsafe_allow_html=True,
     )
 
 
@@ -169,9 +157,15 @@ page_jobs = st.Page("pages/3_Jobs.py", title="Job Matches & JD", icon="💼")
 page_gaps = st.Page("pages/4_Gaps_and_Roadmap.py", title="Gaps & Roadmap", icon="🧭")
 page_downloads = st.Page("pages/5_Downloads_Privacy.py", title="Downloads & Privacy", icon="📥")
 
-st.sidebar.markdown("### 🎯 Skillora")
-st.sidebar.caption("Smart job matches, clear skill paths")
-st.sidebar.divider()
+st.sidebar.markdown(
+    """
+    <div class="sk-brand">
+        <p class="sk-brand-title">🎯 Skillora</p>
+        <p class="sk-brand-sub">Smart job matches, clear skill paths</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 if st.session_state.get("user_id"):
     st.sidebar.success(f"👤 {st.session_state.get('username')}")

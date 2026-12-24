@@ -16,9 +16,13 @@ import streamlit as st
 
 from analyzer import compare_with_pasted_jd, match_jobs
 from services import fetch_adzuna_jobs, load_linkedin_jobs, load_sample_data
+from theme import render_page_header, render_skill_chips, style_plotly
 
-st.title("💼 Job Recommendations & JD Match")
-st.caption("Explainable Match Score = **60% Skill Overlap + 40% Text Similarity** (100% our own code — no LLM scoring).")
+render_page_header(
+    "Step 3 • Explainable Matching",
+    "Job Recommendations & JD Compare",
+    "Match Score = 60% Skill Overlap + 40% Text Similarity. Filter jobs, inspect breakdowns, or paste any JD.",
+)
 
 profile = st.session_state.get("user_profile")
 if not profile:
@@ -147,10 +151,10 @@ with tab_jobs:
             c_ok, c_miss = st.columns(2)
             with c_ok:
                 st.markdown("**✅ Matched Skills**")
-                st.write(", ".join(job["matched_skills"]) if job["matched_skills"] else "None matched")
+                render_skill_chips(job["matched_skills"], variant="matched")
             with c_miss:
                 st.markdown("**⚠️ Missing Skills**")
-                st.write(", ".join(job["missing_skills"][:12]) if job["missing_skills"] else "No major missing skills!")
+                render_skill_chips(job["missing_skills"], variant="missing", max_items=12)
 
             if job.get("description"):
                 st.write(job["description"][:420] + ("..." if len(job["description"]) > 420 else ""))
@@ -198,13 +202,14 @@ with tab_jd:
                 textposition="outside",
             )
         )
-        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, 68]), height=240)
+        style_plotly(fig, height=250)
+        fig.update_layout(title="Match Score Breakdown (Total = 100 pts)", xaxis=dict(range=[0, 68]))
         st.plotly_chart(fig, use_container_width=True)
 
         sc1, sc2 = st.columns(2)
         with sc1:
             st.markdown("**✅ Matched Skills**")
-            st.success(", ".join(res["matched_skills"]) if res["matched_skills"] else "None matched yet.")
+            render_skill_chips(res["matched_skills"], variant="matched")
         with sc2:
             st.markdown("**⚠️ Missing Skills**")
-            st.error(", ".join(res["missing_skills"]) if res["missing_skills"] else "Great match — zero missing catalog skills!")
+            render_skill_chips(res["missing_skills"], variant="missing")

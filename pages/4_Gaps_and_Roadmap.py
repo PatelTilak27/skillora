@@ -28,9 +28,13 @@ from services import (
     generate_career_advice,
     load_sample_data,
 )
+from theme import render_page_header, style_plotly
 
-st.title("🧭 Skill Gaps, Simulator & Roadmap")
-st.caption("Clear skill paths built from your profile, real job demand, and your weekly study schedule.")
+render_page_header(
+    "Step 4 • Growth Plan",
+    "Skill Gaps, Simulator & Roadmap",
+    "Prioritized missing skills, industry advice, video tutorials, a live What-If simulator, and your weekly roadmap.",
+)
 
 profile = st.session_state.get("user_profile")
 if not profile:
@@ -169,11 +173,11 @@ with tab_sim:
                     marker_color="#10b981",
                 )
             )
+            style_plotly(fig_sim, height=400)
             fig_sim.update_layout(
                 barmode="group",
                 title="Before vs. After Job Match Scores (60/40 Formula)",
                 yaxis=dict(title="Match Score (%)", range=[0, 100]),
-                height=400,
             )
             st.plotly_chart(fig_sim, use_container_width=True)
             st.caption(f"Engine: **{sim['similarity_engine']}**")

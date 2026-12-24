@@ -19,11 +19,12 @@ from parser import (
     normalize_profile,
     parse_resume_to_profile,
 )
+from theme import render_page_header, render_skill_chips
 
-st.title("📄 Profile Input")
-st.caption(
-    "Upload your **PDF / DOCX** resume to auto-fill the form, **or** fill it in manually. "
-    "Both options create the exact same Skillora user profile."
+render_page_header(
+    "Step 1 • Unified Profile",
+    "Profile Input",
+    "Upload a PDF/DOCX resume to pre-fill the form, or enter details manually. Both create one common profile.",
 )
 
 # Load catalog once per run (tiny JSON file)
@@ -288,6 +289,10 @@ if st.session_state.get("user_profile"):
     m2.metric("Skills", len(prof["skills"]))
     m3.metric("Experience", len(prof["experience"]))
     m4.metric("Projects", len(prof["projects"]))
+
+    if prof.get("skills"):
+        st.markdown("**Skills Saved**")
+        render_skill_chips(prof["skills"], variant="neutral", max_items=30)
 
     with st.expander("View Common Profile JSON (great for viva demo)"):
         display_copy = {k: v for k, v in prof.items() if k != "raw_text"}

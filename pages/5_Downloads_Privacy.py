@@ -25,9 +25,13 @@ from services import (
     load_sample_data,
     save_user_profile,
 )
+from theme import render_page_header
 
-st.title("📥 Downloads & Privacy")
-st.caption("Download your Skillora reports as PDFs, see what data is stored, and delete your data anytime.")
+render_page_header(
+    "Step 5 • Export & Control",
+    "Downloads & Privacy",
+    "Export PDF reports & resumes, inspect what data is stored or shared, and delete your account anytime.",
+)
 
 profile = st.session_state.get("user_profile")
 user_id = st.session_state.get("user_id")
